@@ -1,0 +1,484 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 50%, #e8f5e9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Cool bounce animation */
+        @keyframes coolBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        
+        @keyframes colorShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(10deg); }
+        }
+        
+        /* Game container - cool and modern */
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 30px;
+            border: 5px solid #4fc3f7;
+            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.3),
+                        0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Geometric decorative elements */
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            opacity: 0.2;
+            z-index: 0;
+            animation: colorShift 8s infinite;
+        }
+        
+        .game-container::after {
+            content: "";
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #66bb6a, #43a047);
+            border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        /* Title with cool styling */
+        .game-title {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title-main {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #4fc3f7, #66bb6a, #ffb74d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title-main::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 6px;
+            background: linear-gradient(90deg, #4fc3f7, #66bb6a, #ffb74d);
+            border-radius: 3px;
+            z-index: -1;
+        }
+        
+        /* Status area - vibrant but cool */
+        .status-area {
+            background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+            border: 4px solid #4fc3f7;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(79, 195, 247, 0.2);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .status-area::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .status-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1565c0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Game board - geometric and fun */
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 20px;
+            max-width: 450px;
+            margin: 0 auto 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+            border-radius: 22px;
+            border: 4px solid #66bb6a;
+            box-shadow: 0 15px 30px rgba(102, 187, 106, 0.25);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Cool cells with geometric styling */
+        .cell {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 4.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 4px solid #4fc3f7;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: 0 8px 16px rgba(79, 195, 247, 0.2);
+        }
+        
+        /* Cool hover effect */
+        .cell:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 15px 25px rgba(79, 195, 247, 0.4);
+            border-color: #ffb74d;
+            background: #fff8e1;
+        }
+        
+        .cell:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+        
+        /* Fun empty cell indicator */
+        .cell:empty:hover::before {
+            content: '🤔';
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.3;
+        }
+        
+        /* Cool X and O styling */
+        .cell.x {
+            color: #4fc3f7;
+            text-shadow: 2px 2px 0px #e1f5fe;
+            border-color: #4fc3f7;
+        }
+        
+        .cell.o {
+            color: #ffb74d;
+            text-shadow: 2px 2px 0px #fff3e0;
+            border-color: #ffb74d;
+        }
+        
+        /* Player indicators - cool badges */
+        .player-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .player-indicator span {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-x {
+            color: #1565c0;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-color: #4fc3f7;
+        }
+        
+        .player-o {
+            color: #f57c00;
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-color: #ffb74d;
+        }
+        
+        .player-indicator .active {
+            opacity: 1;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            transform: scale(1.1);
+            animation: coolBounce 2s infinite;
+        }
+        
+        /* Active player indicator decorations */
+        .player-indicator .active::before {
+            content: "🚀";
+            position: absolute;
+            top: -8px;
+            right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Reset button - cool and energetic */
+        .controls-area {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(45deg, #4fc3f7, #66bb6a);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 20px 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 24px rgba(79, 195, 247, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 18px 30px rgba(79, 195, 247, 0.4);
+            background: linear-gradient(45deg, #29b6f6, #4caf50);
+        }
+        
+        .reset-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        /* Scoreboard - cool and clean */
+        .scoreboard-area {
+            background: linear-gradient(135deg, #f1f8e9, #e3f2fd);
+            border: 4px solid #ffb74d;
+            border-radius: 22px;
+            padding: 25px;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(255, 183, 77, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .score-item {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .score-x {
+            border-color: #4fc3f7;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+        }
+        
+        .score-o {
+            border-color: #ffb74d;
+            background: linear-gradient(135deg, #fff3e0, #ffffff);
+        }
+        
+        .score-draw {
+            border-color: #66bb6a;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+        }
+        
+        .score-label {
+            font-size: 1rem;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #333;
+        }
+        
+        /* Cool instruction */
+        .instruction {
+            text-align: center;
+            color: #666;
+            font-size: 1rem;
+            margin-top: 20px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Winning cell animation */
+        @keyframes winCelebration {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 0 rgba(255, 183, 77, 0.5);
+            }
+            25% { 
+                transform: scale(1.1) rotate(5deg);
+                box-shadow: 0 0 25px rgba(255, 183, 77, 0.8);
+            }
+            75% { 
+                transform: scale(1.1) rotate(-5deg);
+                box-shadow: 0 0 25px rgba(79, 195, 247, 0.8);
+            }
+        }
+        
+        .winning-cell {
+            animation: winCelebration 0.8s infinite;
+            background: #fffde7 !important;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 25px;
+                max-width: 95%;
+            }
+            
+            .title-main {
+                font-size: 2.8rem;
+            }
+            
+            .game-board {
+                max-width: 320px;
+                grid-gap: 12px;
+                padding: 25px;
+            }
+            
+            .cell {
+                font-size: 3.5rem;
+                border-radius: 14px;
+            }
+            
+            .status-text {
+                font-size: 1.8rem;
+            }
+            
+            .scoreboard {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .reset-btn {
+                padding: 18px 40px;
+                font-size: 1.3rem;
+            }
+            
+            .player-indicator {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title-main {
+                font-size: 2.2rem;
+            }
+            
+            .game-board {
+                max-width: 280px;
+                padding: 20px;
+            }
+            
+            .cell {
+                font-size: 3rem;
+                border-radius: 12px;
+            }
+            
+            .status-text {
+                font-size: 1.5rem;
+            }
+            
+            .player-indicator span {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
